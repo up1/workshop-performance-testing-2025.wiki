@@ -29,3 +29,16 @@ Create index
 ```
 CREATE INDEX idx_users_name ON users(name);
 ```
+
+### Enable Slow Query Log
+```
+SHOW VARIABLES LIKE 'slow_query%';
+```
+
+Config in file `my.cnf`
+```
+slow_query_log = 1
+slow_query_log_file = /var/log/mysql/slow.log
+long_query_time = 0.5
+```
+
