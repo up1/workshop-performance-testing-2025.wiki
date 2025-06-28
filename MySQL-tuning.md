@@ -28,6 +28,13 @@ OPTIMIZE TABLE users;
 
 ## Create Proper Indexes
 
+Query data
+```
+SELECT count(*) FROM users;
+
+SELECT * FROM users WHERE name = 'User_500';
+```
+
 Explain your query !!
 ```
 EXPLAIN SELECT * FROM users WHERE name = 'User_500';
