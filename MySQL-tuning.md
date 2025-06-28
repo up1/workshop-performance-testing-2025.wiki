@@ -18,6 +18,14 @@ select count(*) from users;
 SHOW TABLE STATUS WHERE Name='users';
 ```
 
+## Analyze and optimize tables
+* Keeps MySQL’s query planner smart
+
+```
+ANALYZE TABLE users;
+OPTIMIZE TABLE users;
+```
+
 ## Create Proper Indexes
 
 Explain your query !!
@@ -40,5 +48,17 @@ Config in file `my.cnf`
 slow_query_log = 1
 slow_query_log_file = /var/log/mysql/slow.log
 long_query_time = 0.5
+```
+
+### Limit max connections
+```
+max_connections = 100
+```
+
+### Use connection pool in Go code 
+```
+db.SetMaxOpenConns(20)
+db.SetMaxIdleConns(10)
+db.SetConnMaxLifetime(5 * time.Minute)
 ```
 
