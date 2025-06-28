@@ -72,3 +72,17 @@ db.SetMaxIdleConns(10)
 db.SetConnMaxLifetime(5 * time.Minute)
 ```
 
+## Monitoring
+* Data size per table
+* Row count trend
+* Query performance
+
+```
+SELECT 
+  table_name, 
+  table_rows, 
+  data_length/1024/1024 AS data_MB
+FROM information_schema.tables
+WHERE table_schema = 'demo';
+```
+
