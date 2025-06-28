@@ -24,6 +24,9 @@ SHOW TABLE STATUS WHERE Name='users';
 ```
 ANALYZE TABLE users;
 OPTIMIZE TABLE users;
+
+
+# Optimize after deleted data !!
 ```
 
 ## Create Proper Indexes
